@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Správa lístku – Penzion Na Srubech</title>
+<meta name="claude:search" content="Administrace jídelního a nápojového lístku penzionu: kategorie, jídla, nápoje, ceny, gramáže, alergeny a otevírací doba. Přehledný panel ve světlých dřevěných a lesních barvách, funguje i na telefonu. Podobné CMS nebo editoru menu restaurace.">
+<link rel="icon" href="../img/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e9,#15130e);--ink:light-dark(#2a2118,#efe6d8);--soft:light-dark(#6b5a47,#bfae96);--pine:light-dark(#ecdcc2,#3a2e20);--forest:light-dark(#1f3b2d,#2c5a43);--honey:light-dark(#b8732a,#e3a150);--card:light-dark(#fff,#211d16);--line:light-dark(#e6d9c4,#3a3226);--red:light-dark(#b3261e,#f2867e);--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+textarea{min-height:72px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--honey);outline-offset:1px;border-color:transparent}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;color:inherit}
+.btn:hover{border-color:var(--honey)}
+.btn.p{background:var(--honey);border-color:var(--honey);color:#fff}
+.btn.d{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.btn.s{min-height:36px;padding:0 12px;font-size:14px}
+.ic{width:40px;height:40px;padding:0;border-radius:10px;border:1px solid transparent;background:none;cursor:pointer;display:inline-grid;place-items:center;color:var(--soft)}
+.ic:hover{background:var(--pine);color:var(--ink)}
+.ic:disabled{opacity:.3;cursor:default;background:none}
+.ic svg{width:20px;height:20px}
+:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.wood{background-color:var(--pine);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .11' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='600' height='300' filter='url(%23g)'/%3E%3C/svg%3E");background-size:600px 300px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.top img{height:34px;width:auto}
+.top h1{font-size:20px;flex:1}
+.who{font-size:14px;color:var(--soft)}
+:root[data-theme=dark] .top img{filter:invert(1)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top img{filter:invert(1)}}
+@media(max-width:640px){.top h1{font-size:18px}.who{display:none}.top img{height:28px}.tabs button{padding:0 12px;font-size:15px}}
+.demo{background:var(--forest);color:#fff;font-size:15px;padding:10px 0}
+</style>
+<header class="top wood">
+ <div class="wrap">
+  <img src="../img/logo.svg" alt="Penzion Na Srubech" width="102" height="34">
+  <h1>Správa lístku</h1>
+  <span class="who" id="who"></span>
+  <a class="btn s" href="../index.html#listek" target="_blank" rel="noopener">Zobrazit web</a>
+  <button class="btn s" id="logout" hidden>Odhlásit</button>
+ </div>
+</header>
+<div class="demo" id="demo" hidden><div class="wrap">Ukázkový režim: Supabase ještě není nastavený v config.js, takže změny se neuloží. Vyzkoušej si, jak to funguje.</div></div>
+
+<style>
+.login{max-width:420px;margin:clamp(40px,10vh,100px) auto;padding:32px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.login h2{font-size:30px;margin-bottom:6px}
+.login p{color:var(--soft);margin:0 0 22px}
+.login form{display:grid;gap:14px}
+.err{color:var(--red);font-weight:600;min-height:1.5em;margin:0}
+</style>
+<section class="login" id="login" hidden>
+ <h2>Přihlášení</h2>
+ <p>Úpravy jídelního lístku a otevírací doby.</p>
+ <form id="loginForm">
+  <div><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required></div>
+  <div><label for="pw">Heslo</label><input id="pw" type="password" autocomplete="current-password" required></div>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn p" type="submit">Přihlásit se</button>
+ </form>
+</section>
+
+<style>
+.app{padding:24px 0 80px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{min-height:42px;padding:0 18px;border:0;border-radius:999px;background:none;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--forest);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.bar input{flex:1 1 220px;width:auto}
+.stats{color:var(--soft);font-size:14px;margin:-8px 0 16px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.cat.hid{opacity:.6}
+.ch{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ch h3{font-size:21px;flex:1 1 180px}
+.ch h3 small{font:600 14px "Nunito Sans",sans-serif;color:var(--soft);margin-left:8px}
+.tag{display:inline-block;font:700 12px "Nunito Sans",sans-serif;padding:2px 8px;border-radius:6px;background:var(--pine);color:var(--soft);margin-left:8px;vertical-align:3px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:8px 10px 8px 18px;border-bottom:1px dashed var(--line);cursor:pointer}
+.row:hover{background:color-mix(in srgb,var(--pine) 40%,transparent)}
+.row.hid .nm{text-decoration:line-through;color:var(--soft)}
+.row .no{color:var(--soft);font-weight:600}
+.row .nm{font-weight:700}
+.row .am{color:var(--soft);font-weight:600;font-size:14px;margin-right:6px}
+.row .ds{display:block;color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .al{display:inline-flex;gap:3px;margin-left:6px;vertical-align:1px}
+.row .al span{min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--pine);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.row .pr{font:650 18px Fraunces,serif;white-space:nowrap;text-align:right}
+.row .act{display:flex}
+.add{padding:10px 18px}
+.empty{padding:40px;text-align:center;color:var(--soft)}
+@media(max-width:640px){
+ .row{grid-template-columns:34px minmax(0,1fr) auto;padding-left:12px}
+ .row .act{grid-column:1/-1;justify-content:flex-end;margin-top:-4px}
+ .ch{padding-left:12px}
+}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:560px}
+.hours .hr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.hours .hr label{margin:0;font-size:16px}
+.hint{color:var(--soft);font-size:14px;margin:4px 0 16px}
+</style>
+<main class="app wrap" id="app" hidden>
+ <div class="tabs" role="tablist" aria-label="Části správy">
+  <button role="tab" data-t="food" aria-selected="true">Jídelní lístek</button>
+  <button role="tab" data-t="drink" aria-selected="false">Nápojový lístek</button>
+  <button role="tab" data-t="hours" aria-selected="false">Otevírací doba</button>
+ </div>
+
+ <div id="menuView">
+  <div class="bar">
+   <input id="q" type="search" placeholder="Hledat jídlo nebo nápoj…" aria-label="Hledat">
+   <button class="btn p" id="newCat">+ Nová kategorie</button>
+  </div>
+  <p class="stats" id="stats"></p>
+  <div id="cats"></div>
+ </div>
+
+ <div id="hoursView" hidden>
+  <div class="hours" style="margin-top:20px">
+   <h2 style="font-size:24px">Otevírací doba restaurace</h2>
+   <p class="hint">Napiš čas, např. „17:00 – 22:00“. Když necháš prázdné, na webu bude „zavřeno“.</p>
+   <form id="hoursForm"><div id="hoursRows"></div><button class="btn p" type="submit" style="margin-top:8px">Uložit otevírací dobu</button></form>
+  </div>
+ </div>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,16,10,.55)}
+dialog form{padding:24px;display:grid;gap:14px}
+dialog h2{font-size:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:90px minmax(0,1fr) 130px;gap:12px}
+@media(max-width:520px){.g3{grid-template-columns:80px minmax(0,1fr)}.g3>:last-child{grid-column:1/-1}.g2{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0}
+legend{font-weight:700;font-size:14px;padding:0 6px}
+.algs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.algs label{display:flex;gap:8px;align-items:center;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px;cursor:pointer;margin:0}
+.algs input{width:18px;min-height:18px;height:18px;accent-color:var(--forest);flex:none}
+.algs label:has(input:checked){background:var(--pine);border-color:var(--honey)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;margin:0}
+.chk input{width:20px;min-height:20px;height:20px;accent-color:var(--forest)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-top:6px}
+.foot div{display:flex;gap:10px}
+.confirm{background:color-mix(in srgb,var(--red) 10%,transparent);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.confirm p{margin:0;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.toast.bad{background:var(--red);color:#fff}
+</style>
+<dialog id="itemDlg" aria-labelledby="itemTitle">
+ <form id="itemForm" method="dialog">
+  <h2 id="itemTitle">Upravit položku</h2>
+  <div class="g3">
+   <div><label for="fCode">Číslo</label><input id="fCode" maxlength="6" placeholder="např. 12"></div>
+   <div><label for="fName">Název *</label><input id="fName" required maxlength="140"></div>
+   <div><label for="fPrice">Cena (Kč) *</label><input id="fPrice" type="number" inputmode="numeric" min="0" step="1" required></div>
+  </div>
+  <div class="g2">
+   <div><label for="fAmount">Gramáž / objem</label><input id="fAmount" maxlength="30" placeholder="např. 150 g nebo 0,5 l"></div>
+   <div><label for="fCat">Kategorie</label><select id="fCat"></select></div>
+  </div>
+  <div><label for="fDesc">Popis / složení</label><textarea id="fDesc" maxlength="400" placeholder="např. polpa, sýr, šunka, žampiony"></textarea></div>
+  <fieldset><legend>Alergeny</legend><div class="algs" id="fAlg"></div></fieldset>
+  <label class="chk"><input type="checkbox" id="fVis"> Zobrazovat na webu</label>
+  <div class="confirm" id="itemConfirm" hidden><p>Opravdu smazat tuto položku?</p><div style="display:flex;gap:8px"><button type="button" class="btn s" id="itemNo">Ne</button><button type="button" class="btn s d" id="itemYes">Ano, smazat</button></div></div>
+  <div class="foot">
+   <button type="button" class="btn d" id="itemDel">Smazat</button>
+   <div><button type="button" class="btn" id="itemCancel">Zrušit</button><button type="submit" class="btn p">Uložit</button></div>
+  </div>
+ </form>
+</dialog>
+
+<dialog id="catDlg" aria-labelledby="catTitle">
+ <form id="catForm" method="dialog">
+  <h2 id="catTitle">Kategorie</h2>
+  <div><label for="cName">Název kategorie *</label><input id="cName" required maxlength="80" placeholder="např. Pizza"></div>
+  <div class="g2">
+   <div><label for="cNote">Poznámka u nadpisu</label><input id="cNote" maxlength="40" placeholder="např. 32 cm nebo 0,04 l"></div>
+   <div><label for="cSec">Lístek</label><select id="cSec"><option value="food">Jídelní lístek</option><option value="drink">Nápojový lístek</option></select></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="cVis"> Zobrazovat na webu</label>
+  <div class="confirm" id="catConfirm" hidden><p id="catConfirmText"></p><div style="display:flex;gap:8px"><button type="button" class="btn s" id="catNo">Ne</button><button type="button" class="btn s d" id="catYes">Ano, smazat</button></div></div>
+  <div class="foot">
+   <button type="button" class="btn d" id="catDel">Smazat kategorii</button>
+   <div><button type="button" class="btn" id="catCancel">Zrušit</button><button type="submit" class="btn p">Uložit</button></div>
+  </div>
+ </form>
+</dialog>
+
+<script src="../config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALG=["Lepek","Korýši","Vejce","Ryby","Arašídy","Sója","Mléko","Skořápkové plody","Celer","Hořčice","Sezam","Oxid siřičitý","Vlčí bob (lupina)","Měkkýši"];
+const ICON={up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.6 17.6 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'};
+const ico=(n,label,act,dis)=>`<button type="button" class="ic" data-act="${act}" aria-label="${label}" title="${label}"${dis?' disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg></button>`;
+
+let toastT;
+function toast(msg,bad){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),bad?6000:2500)}
+
+/* ---------- datová vrstva: Supabase, nebo ukázkový režim ---------- */
+const cfg=window.PNS_CONFIG||{};
+const live=!!(cfg.supabaseUrl&&cfg.supabaseAnonKey);
+let sb=null;
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'id'+Math.random().toString(36).slice(2);
+const CAT_F=['section','name','note','sort','visible'],ITEM_F=['category_id','code','amount','name','description','allergens','price','sort','visible'];
+const pick=(o,f)=>Object.fromEntries(f.map(k=>[k,o[k]]));
+const chk=r=>{if(r.error)throw r.error;return r.data};
+let demo=null;
+const api={
+ async load(){
+  if(!live){if(!demo){demo=await fetch('../data/menu.json').then(r=>r.json());demo.categories.forEach(c=>{c.id=uid();c.menu_items.forEach(i=>{i.id=uid();i.category_id=c.id})})}return structuredClone(demo)}
+  const [c,h]=await Promise.all([
+   sb.from('menu_categories').select('*, menu_items(*)').order('sort').order('sort',{referencedTable:'menu_items'}),
+   sb.from('opening_hours').select('*').order('day')]);
+  return {categories:chk(c),hours:chk(h)};
+ },
+ async saveCat(c){
+  if(!live){const d=demo.categories;const i=d.findIndex(x=>x.id===c.id);if(i<0)d.push({...c,id:uid(),menu_items:[]});else Object.assign(d[i],pick(c,CAT_F));return}
+  if(c.id)chk(await sb.from('menu_categories').update(pick(c,CAT_F)).eq('id',c.id));else chk(await sb.from('menu_categories').insert(pick(c,CAT_F)));
+ },
+ async delCat(id){if(!live){demo.categories=demo.categories.filter(c=>c.id!==id);return}chk(await sb.from('menu_categories').delete().eq('id',id))},
+ async saveItem(it){
+  if(!live){demo.categories.forEach(c=>c.menu_items=c.menu_items.filter(x=>x.id!==it.id));const c=demo.categories.find(c=>c.id===it.category_id);c.menu_items.push({...it,id:it.id||uid()});c.menu_items.sort((a,b)=>a.sort-b.sort);return}
+  if(it.id)chk(await sb.from('menu_items').update(pick(it,ITEM_F)).eq('id',it.id));else chk(await sb.from('menu_items').insert(pick(it,ITEM_F)));
+ },
+ async delItem(id){if(!live){demo.categories.forEach(c=>c.menu_items=c.menu_items.filter(x=>x.id!==id));return}chk(await sb.from('menu_items').delete().eq('id',id))},
+ async sorts(table,rows){
+  if(!live){const all=table==='menu_categories'?demo.categories:demo.categories.flatMap(c=>c.menu_items);rows.forEach(r=>{const x=all.find(a=>a.id===r.id);if(x)x.sort=r.sort});demo.categories.sort((a,b)=>a.sort-b.sort);demo.categories.forEach(c=>c.menu_items.sort((a,b)=>a.sort-b.sort));return}
+  await Promise.all(rows.map(r=>sb.from(table).update({sort:r.sort}).eq('id',r.id).then(chk)));
+ },
+ async saveHours(rows){if(!live){demo.hours=rows;return}await Promise.all(rows.map(r=>sb.from('opening_hours').update({hours:r.hours}).eq('day',r.day).then(chk)))}
+};
+const errMsg=e=>{const m=String(e?.message||e);if(/row-level security|permission/i.test(m))return 'Nemáš oprávnění upravovat lístek. Je tvůj e-mail v tabulce admins?';if(/fetch|network/i.test(m))return 'Nepodařilo se spojit se serverem. Zkontroluj internet.';return 'Chyba: '+m};
+
+/* ---------- stav a vykreslení ---------- */
+let data={categories:[],hours:[]},tab='food',q='';
+async function reload(){try{data=await api.load();render()}catch(e){toast(errMsg(e),true)}}
+
+function render(){
+ const cats=data.categories.filter(c=>c.section===tab).sort((a,b)=>a.sort-b.sort);
+ const n=s=>s.toLocaleLowerCase('cs').normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const qq=n(q.trim());
+ const total=cats.reduce((a,c)=>a+c.menu_items.length,0),hidden=cats.reduce((a,c)=>a+c.menu_items.filter(i=>!i.visible).length,0);
+ $('stats').textContent=`${cats.length} kategorií · ${total} položek`+(hidden?` · ${hidden} skrytých`:'');
+ $('cats').innerHTML=cats.map((c,ci)=>{
+  const items=c.menu_items.filter(i=>!qq||n(i.name+' '+i.description+' '+i.code).includes(qq));
+  if(qq&&!items.length)return '';
+  return `<section class="cat${c.visible?'':' hid'}" data-cat="${c.id}">
+   <div class="ch"><h3>${esc(c.name)}${c.note?`<small>${esc(c.note)}</small>`:''}${c.visible?'':'<span class="tag">skrytá</span>'}</h3>
+    ${ico('up','Posunout kategorii nahoru','cup',ci===0)}${ico('down','Posunout kategorii dolů','cdown',ci===cats.length-1)}${ico(c.visible?'eye':'eyeoff',c.visible?'Skrýt kategorii na webu':'Zobrazit kategorii na webu','cvis')}${ico('edit','Upravit kategorii','cedit')}</div>
+   ${items.map((it,ii)=>`<div class="row${it.visible?'':' hid'}" data-item="${it.id}" tabindex="0" role="button" aria-label="Upravit: ${esc(it.name)}">
+     <span class="no">${it.code?esc(it.code)+'.':''}</span>
+     <div><span class="nm">${it.amount?`<span class="am">${esc(it.amount)}</span>`:''}${esc(it.name)}</span>${it.allergens?.length?`<span class="al" title="Alergeny">${it.allergens.map(a=>`<span>${a}</span>`).join('')}</span>`:''}${it.description?`<span class="ds">${esc(it.description)}</span>`:''}</div>
+     <span class="pr">${Number(it.price).toLocaleString('cs-CZ')} Kč</span>
+     <span class="act">${qq?'':ico('up','Posunout nahoru','iup',ii===0)+ico('down','Posunout dolů','idown',ii===items.length-1)}${ico(it.visible?'eye':'eyeoff',it.visible?'Skrýt na webu':'Zobrazit na webu','ivis')}</span>
+    </div>`).join('')}
+   <div class="add"><button type="button" class="btn s" data-act="iadd">+ Přidat ${tab==='food'?'jídlo':'nápoj'}</button></div>
+  </section>`}).join('')||`<p class="empty">${qq?'Nic nenalezeno.':'Zatím tu nejsou žádné kategorie. Začni tlačítkem „Nová kategorie“.'}</p>`;
+}
+
+function renderHours(){
+ $('hoursRows').innerHTML=data.hours.map(h=>`<div class="hr"><label for="h${h.day}">${esc(h.label)}</label><input id="h${h.day}" data-day="${h.day}" value="${esc(h.hours)}" placeholder="zavřeno" maxlength="40"></div>`).join('');
+}
+
+/* ---------- přesuny ---------- */
+async function move(list,idx,dir,table){
+ const j=idx+dir;if(j<0||j>=list.length)return;
+ [list[idx],list[j]]=[list[j],list[idx]];
+ const rows=list.map((x,i)=>({id:x.id,sort:i*10})).filter((r,i)=>list[i].sort!==r.sort);
+ list.forEach((x,i)=>x.sort=i*10);render();
+ try{await api.sorts(table,rows)}catch(e){toast(errMsg(e),true);reload()}
+}
+
+$('cats').addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-act]');const catEl=e.target.closest('[data-cat]');if(!catEl)return;
+ const cat=data.categories.find(c=>c.id===catEl.dataset.cat);
+ const rowEl=e.target.closest('[data-item]');const item=rowEl&&cat.menu_items.find(i=>i.id===rowEl.dataset.item);
+ const act=btn?.dataset.act;
+ const sameSec=data.categories.filter(c=>c.section===tab).sort((a,b)=>a.sort-b.sort);
+ if(act==='cup'||act==='cdown')return move(sameSec,sameSec.indexOf(cat),act==='cup'?-1:1,'menu_categories');
+ if(act==='iup'||act==='idown')return move(cat.menu_items,cat.menu_items.indexOf(item),act==='iup'?-1:1,'menu_items');
+ if(act==='cvis'){cat.visible=!cat.visible;render();try{await api.saveCat(cat);toast(cat.visible?'Kategorie je na webu vidět':'Kategorie je na webu skrytá')}catch(er){toast(errMsg(er),true);reload()}return}
+ if(act==='ivis'){item.visible=!item.visible;render();try{await api.saveItem(item);toast(item.visible?'Položka je na webu vidět':'Položka je na webu skrytá')}catch(er){toast(errMsg(er),true);reload()}return}
+ if(act==='cedit')return openCat(cat);
+ if(act==='iadd')return openItem(null,cat);
+ if(item)return openItem(item,cat);
+});
+
+$('cats').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.row')){e.preventDefault();e.target.click()}});
+
+/* ---------- editor položky ---------- */
+let editing=null;
+$('fAlg').innerHTML=ALG.map((a,i)=>`<label><input type="checkbox" value="${i+1}"> ${i+1} · ${a}</label>`).join('');
+function nextCode(){const nums=data.categories.filter(c=>c.section===tab).flatMap(c=>c.menu_items).map(i=>parseInt(i.code)).filter(Number.isFinite);return tab==='food'&&nums.length?String(Math.max(...nums)+1):''}
+function openItem(it,cat){
+ editing=it?{...it}:{id:null,category_id:cat.id,code:nextCode(),amount:'',name:'',description:'',allergens:[],price:'',sort:(cat.menu_items.at(-1)?.sort??-10)+10,visible:true};
+ $('itemTitle').textContent=it?'Upravit položku':(tab==='food'?'Nové jídlo':'Nový nápoj');
+ $('fCode').value=editing.code;$('fName').value=editing.name;$('fPrice').value=editing.price;$('fAmount').value=editing.amount;$('fDesc').value=editing.description;$('fVis').checked=editing.visible;
+ $('fCat').innerHTML=data.categories.map(c=>`<option value="${c.id}">${c.section==='food'?'Jídlo':'Nápoje'} · ${esc(c.name)}</option>`).join('');$('fCat').value=editing.category_id;
+ $('fAlg').querySelectorAll('input').forEach(x=>x.checked=editing.allergens.includes(+x.value));
+ $('itemDel').hidden=!it;$('itemConfirm').hidden=true;
+ $('itemDlg').showModal();$('fName').focus();
+}
+$('itemForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const newCat=$('fCat').value;
+ const it={...editing,code:$('fCode').value.trim().replace(/\.$/,''),name:$('fName').value.trim(),price:Math.max(0,Math.round(+$('fPrice').value||0)),amount:$('fAmount').value.trim(),description:$('fDesc').value.trim(),visible:$('fVis').checked,
+  allergens:[...$('fAlg').querySelectorAll('input:checked')].map(x=>+x.value)};
+ if(!it.name)return $('fName').focus();
+ if(newCat!==it.category_id){const c=data.categories.find(c=>c.id===newCat);it.category_id=newCat;it.sort=(c.menu_items.at(-1)?.sort??-10)+10}
+ try{await api.saveItem(it);$('itemDlg').close();toast('Uloženo');reload()}catch(er){toast(errMsg(er),true)}
+});
+$('itemCancel').onclick=()=>$('itemDlg').close();
+$('itemDel').onclick=()=>{$('itemConfirm').hidden=false;$('itemNo').focus()};
+$('itemNo').onclick=()=>$('itemConfirm').hidden=true;
+$('itemYes').onclick=async()=>{try{await api.delItem(editing.id);$('itemDlg').close();toast('Položka smazána');reload()}catch(er){toast(errMsg(er),true)}};
+
+/* ---------- editor kategorie ---------- */
+let ecat=null;
+function openCat(c){
+ const same=data.categories.filter(x=>x.section===tab);
+ ecat=c?{...c}:{id:null,section:tab,name:'',note:'',visible:true,sort:(same.at(-1)?.sort??-10)+10};
+ $('catTitle').textContent=c?'Upravit kategorii':'Nová kategorie';
+ $('cName').value=ecat.name;$('cNote').value=ecat.note;$('cSec').value=ecat.section;$('cVis').checked=ecat.visible;
+ $('catDel').hidden=!c;$('catConfirm').hidden=true;
+ $('catDlg').showModal();$('cName').focus();
+}
+$('newCat').onclick=()=>openCat(null);
+$('catForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const c={...ecat,name:$('cName').value.trim(),note:$('cNote').value.trim(),visible:$('cVis').checked};
+ const sec=$('cSec').value;if(sec!==c.section){c.section=sec;c.sort=(data.categories.filter(x=>x.section===sec).at(-1)?.sort??-10)+10}
+ if(!c.name)return $('cName').focus();
+ try{await api.saveCat(c);$('catDlg').close();toast('Kategorie uložena');reload()}catch(er){toast(errMsg(er),true)}
+});
+$('catCancel').onclick=()=>$('catDlg').close();
+$('catDel').onclick=()=>{const n=ecat.menu_items?.length||0;$('catConfirmText').textContent=n?`Smazat kategorii i s ${n} položkami?`:'Smazat tuto kategorii?';$('catConfirm').hidden=false;$('catNo').focus()};
+$('catNo').onclick=()=>$('catConfirm').hidden=true;
+$('catYes').onclick=async()=>{try{await api.delCat(ecat.id);$('catDlg').close();toast('Kategorie smazána');reload()}catch(er){toast(errMsg(er),true)}};
+
+/* ---------- otevírací doba ---------- */
+$('hoursForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const rows=data.hours.map(h=>({...h,hours:$('h'+h.day).value.trim()}));
+ try{await api.saveHours(rows);data.hours=rows;toast('Otevírací doba uložena')}catch(er){toast(errMsg(er),true)}
+});
+
+/* ---------- záložky a hledání ---------- */
+document.querySelector('.tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ $('menuView').hidden=tab==='hours';$('hoursView').hidden=tab!=='hours';
+ if(tab==='hours')renderHours();else render();
+});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+
+/* ---------- přihlášení ---------- */
+function showApp(email){$('login').hidden=true;$('app').hidden=false;$('who').textContent=email||'';$('logout').hidden=!live;reload()}
+function showLogin(msg){$('app').hidden=true;$('login').hidden=false;$('logout').hidden=true;$('who').textContent='';$('loginErr').textContent=msg||''}
+async function checkAdmin(session){
+ if(!session)return showLogin();
+ const r=await sb.from('admins').select('email').limit(1);
+ if(r.error||!r.data.length){await sb.auth.signOut();return showLogin('Tento účet nemá oprávnění upravovat lístek.')}
+ showApp(session.user.email);
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginErr').textContent='';
+ const {data:d,error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+ if(error)return $('loginErr').textContent=/invalid/i.test(error.message)?'Špatný e-mail nebo heslo.':error.message;
+ checkAdmin(d.session);
+});
+$('logout').onclick=async()=>{await sb.auth.signOut();showLogin()};
+
+if(live){
+ const s=document.createElement('script');
+ s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+ s.onload=async()=>{sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);const {data:{session}}=await sb.auth.getSession();checkAdmin(session)};
+ s.onerror=()=>showLogin('Nepodařilo se načíst přihlašování. Zkontroluj internet a obnov stránku.');
+ document.head.appendChild(s);
+}else{$('demo').hidden=false;showApp('ukázkový režim')}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1728 @@
+{
+ "categories": [
+  {
+   "section": "food",
+   "name": "Polévky",
+   "note": "0,25 l",
+   "sort": 0,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "1",
+     "amount": "",
+     "name": "Polévka dle denní nabídky",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "2",
+     "amount": "",
+     "name": "Česneková polévka",
+     "description": "se sýrem, šunkou a topinkou",
+     "allergens": [
+      1,
+      7,
+      9
+     ],
+     "price": 50,
+     "sort": 10,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Předkrmy",
+   "note": "",
+   "sort": 10,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "3",
+     "amount": "150 g",
+     "name": "Mozzarella s rajčaty",
+     "description": "olivový olej",
+     "allergens": [
+      7
+     ],
+     "price": 96,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "4",
+     "amount": "150 g",
+     "name": "Pečená řepa s balkánským sýrem",
+     "description": "olivový olej",
+     "allergens": [],
+     "price": 108,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "5",
+     "amount": "2 ks",
+     "name": "Bruschetta",
+     "description": "s česnekem, rajčaty a olivami",
+     "allergens": [],
+     "price": 108,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "6",
+     "amount": "1 ks",
+     "name": "Topinka s masovou směsí a sýrem",
+     "description": "",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 86,
+     "sort": 30,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Pizza",
+   "note": "32 cm",
+   "sort": 20,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "7",
+     "amount": "",
+     "name": "Margherita",
+     "description": "polpa, sýr, rajče, bazalka",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 140,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "8",
+     "amount": "",
+     "name": "Šunková",
+     "description": "polpa, sýr, šunka",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 150,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "9",
+     "amount": "",
+     "name": "Žampionová",
+     "description": "polpa, sýr, žampiony",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 150,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "10",
+     "amount": "",
+     "name": "Olivová",
+     "description": "polpa, sýr, olivy",
+     "allergens": [],
+     "price": 150,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "11",
+     "amount": "",
+     "name": "Hawai",
+     "description": "polpa, sýr, šunka, ananas",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 155,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "12",
+     "amount": "",
+     "name": "Salámová",
+     "description": "polpa, sýr, šunka, salám",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 155,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "13",
+     "amount": "",
+     "name": "Špenátová",
+     "description": "polpa, sýr, špenát, česnek, vejce",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 155,
+     "sort": 60,
+     "visible": true
+    },
+    {
+     "code": "14",
+     "amount": "",
+     "name": "Slaninová",
+     "description": "polpa, sýr, slanina, cibule, kukuřice, oregáno",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 155,
+     "sort": 70,
+     "visible": true
+    },
+    {
+     "code": "15",
+     "amount": "",
+     "name": "Pizza s hranolkami",
+     "description": "polpa, sýr, hranolky",
+     "allergens": [],
+     "price": 155,
+     "sort": 80,
+     "visible": true
+    },
+    {
+     "code": "16",
+     "amount": "",
+     "name": "Hermelínová",
+     "description": "smetana, sýr, hermelín, brusinky, mozzarella",
+     "allergens": [],
+     "price": 160,
+     "sort": 90,
+     "visible": true
+    },
+    {
+     "code": "17",
+     "amount": "",
+     "name": "Carbonara",
+     "description": "smetana, sýr, slanina, vejce, grana padano",
+     "allergens": [],
+     "price": 160,
+     "sort": 100,
+     "visible": true
+    },
+    {
+     "code": "18",
+     "amount": "",
+     "name": "Mexická",
+     "description": "polpa, sýr, pikant salám, fazole, kukuřice, cibule",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 160,
+     "sort": 110,
+     "visible": true
+    },
+    {
+     "code": "19",
+     "amount": "",
+     "name": "Bramborová",
+     "description": "smetana, sýr, brambor, slanina, česnek",
+     "allergens": [],
+     "price": 160,
+     "sort": 120,
+     "visible": true
+    },
+    {
+     "code": "20",
+     "amount": "",
+     "name": "Pikant",
+     "description": "polpa, sýr, pikant salám, slanina, cibule, beraní rohy, česnek",
+     "allergens": [],
+     "price": 160,
+     "sort": 130,
+     "visible": true
+    },
+    {
+     "code": "21",
+     "amount": "",
+     "name": "Capricciosa",
+     "description": "polpa, sýr, šunka, olivy, žampiony",
+     "allergens": [],
+     "price": 160,
+     "sort": 140,
+     "visible": true
+    },
+    {
+     "code": "22",
+     "amount": "",
+     "name": "Vegetariana",
+     "description": "polpa, sýr, kukuřice, rajče, žampiony, paprika",
+     "allergens": [],
+     "price": 160,
+     "sort": 150,
+     "visible": true
+    },
+    {
+     "code": "23",
+     "amount": "",
+     "name": "Diavola",
+     "description": "polpa, sýr, pikant salám, žampiony, chilli, beraní rohy",
+     "allergens": [],
+     "price": 160,
+     "sort": 160,
+     "visible": true
+    },
+    {
+     "code": "24",
+     "amount": "",
+     "name": "Tuňáková",
+     "description": "polpa, sýr, tuňák, cibule",
+     "allergens": [
+      1,
+      4,
+      7
+     ],
+     "price": 165,
+     "sort": 170,
+     "visible": true
+    },
+    {
+     "code": "25",
+     "amount": "",
+     "name": "Quattro formaggi",
+     "description": "polpa, sýrový mix, olivy",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 165,
+     "sort": 180,
+     "visible": true
+    },
+    {
+     "code": "26",
+     "amount": "",
+     "name": "Quattro stagioni",
+     "description": "polpa, sýr, žampiony, šunka, salám, špenát",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 165,
+     "sort": 190,
+     "visible": true
+    },
+    {
+     "code": "27",
+     "amount": "",
+     "name": "Kuřecí",
+     "description": "smetana, sýr, kuřecí kousky, kukuřice, pórek",
+     "allergens": [],
+     "price": 170,
+     "sort": 200,
+     "visible": true
+    },
+    {
+     "code": "28",
+     "amount": "",
+     "name": "Pizza chléb",
+     "description": "česnek, olivový olej",
+     "allergens": [
+      1,
+      7
+     ],
+     "price": 70,
+     "sort": 210,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Přísady navíc",
+   "note": "",
+   "sort": 30,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "29",
+     "amount": "",
+     "name": "Cibule, česnek, olivy, kukuřice, rajče, pórek, paprika",
+     "description": "",
+     "allergens": [],
+     "price": 14,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "30",
+     "amount": "",
+     "name": "Vejce, ananas, beraní rohy, artyčoky, špenát, žampiony, fazole",
+     "description": "",
+     "allergens": [],
+     "price": 16,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "31",
+     "amount": "",
+     "name": "Salám, pikant salám, šunka, slanina",
+     "description": "",
+     "allergens": [],
+     "price": 20,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "32",
+     "amount": "",
+     "name": "Kuřecí maso, tuňák, sýr, grana padano, niva",
+     "description": "",
+     "allergens": [],
+     "price": 26,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "33",
+     "amount": "",
+     "name": "Krabice na pizzu, box na jídlo a polévku",
+     "description": "",
+     "allergens": [],
+     "price": 15,
+     "sort": 40,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Těstoviny a gnocchi",
+   "note": "250 g",
+   "sort": 40,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "34",
+     "amount": "",
+     "name": "Špagety aglio e olio",
+     "description": "olivový olej, česnek, petržel, chilli papričky",
+     "allergens": [],
+     "price": 147,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "35",
+     "amount": "",
+     "name": "Špagety carbonara",
+     "description": "žloutek, slanina, česnek, grana padano",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 147,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "36",
+     "amount": "",
+     "name": "Tagliatelle se sušenými rajčaty",
+     "description": "slanina, česnek, dýňová semínka, grana padano",
+     "allergens": [],
+     "price": 147,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "37",
+     "amount": "",
+     "name": "Tagliatelle se žampionovou omáčkou",
+     "description": "kuřecí maso, grana padano",
+     "allergens": [],
+     "price": 152,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "38",
+     "amount": "",
+     "name": "Gnocchi se špenátem",
+     "description": "kuřecí maso, česnek, smetana, grana padano",
+     "allergens": [],
+     "price": 152,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "39",
+     "amount": "",
+     "name": "Gnocchi se 4 druhy sýra",
+     "description": "",
+     "allergens": [],
+     "price": 152,
+     "sort": 50,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Jídlo na objednávku",
+   "note": "",
+   "sort": 50,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "40",
+     "amount": "150 g",
+     "name": "Smažený vepřový řízek",
+     "description": "obloha",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 132,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "41",
+     "amount": "200 g",
+     "name": "Vepřová krkovice",
+     "description": "restované fazolky se slaninou",
+     "allergens": [],
+     "price": 189,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "42",
+     "amount": "200 g",
+     "name": "Medailonky z vepřové panenky",
+     "description": "se žampionovou omáčkou",
+     "allergens": [],
+     "price": 189,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "43",
+     "amount": "150 g",
+     "name": "Smažený kuřecí řízek",
+     "description": "obloha",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 132,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "44",
+     "amount": "150 g",
+     "name": "Kuřecí plátek s restovanými žampiony a pórkem",
+     "description": "",
+     "allergens": [],
+     "price": 146,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "45",
+     "amount": "150 g",
+     "name": "Přírodní kuřecí plátek",
+     "description": "obloha",
+     "allergens": [
+      7
+     ],
+     "price": 132,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "46",
+     "amount": "150 g",
+     "name": "Smažený sýr",
+     "description": "tatarská omáčka, obloha",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 112,
+     "sort": 60,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Teplé omáčky",
+   "note": "",
+   "sort": 60,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "47",
+     "amount": "",
+     "name": "Žampionová, pepřová",
+     "description": "",
+     "allergens": [
+      7
+     ],
+     "price": 35,
+     "sort": 0,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Dětské menu",
+   "note": "",
+   "sort": 70,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "48",
+     "amount": "80 g",
+     "name": "Kuřecí plátek zapečený se šunkou a sýrem",
+     "description": "obloha",
+     "allergens": [],
+     "price": 83,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "49",
+     "amount": "150 g",
+     "name": "Gnocchi s mákem a máslem",
+     "description": "",
+     "allergens": [],
+     "price": 76,
+     "sort": 10,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Saláty",
+   "note": "",
+   "sort": 80,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "50",
+     "amount": "150 g",
+     "name": "Rajčatový salát s cibulí",
+     "description": "ve sladkokyselém nálevu",
+     "allergens": [
+      7
+     ],
+     "price": 73,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "51",
+     "amount": "150 g",
+     "name": "Okurkový salát",
+     "description": "ve sladkokyselém nálevu",
+     "allergens": [
+      7
+     ],
+     "price": 73,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "52",
+     "amount": "200 g",
+     "name": "Šopský salát",
+     "description": "",
+     "allergens": [
+      7
+     ],
+     "price": 98,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "53",
+     "amount": "400 g",
+     "name": "Zeleninový salát s kuřecím masem",
+     "description": "",
+     "allergens": [
+      7
+     ],
+     "price": 150,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "54",
+     "amount": "400 g",
+     "name": "Zeleninový salát s tuňákem",
+     "description": "",
+     "allergens": [
+      3,
+      4,
+      7
+     ],
+     "price": 150,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "55",
+     "amount": "1 ks",
+     "name": "Grilovaný camembert se zeleninou",
+     "description": "pečivo",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 98,
+     "sort": 50,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Něco k pivu a vínku",
+   "note": "",
+   "sort": 90,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "56",
+     "amount": "1 ks",
+     "name": "Utopenec s cibulí",
+     "description": "pečivo",
+     "allergens": [
+      1
+     ],
+     "price": 76,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "57",
+     "amount": "150 g",
+     "name": "Miska zelených a černých oliv",
+     "description": "",
+     "allergens": [],
+     "price": 48,
+     "sort": 10,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Dezerty a zmrzlina",
+   "note": "",
+   "sort": 100,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "58",
+     "amount": "2 ks",
+     "name": "Lívance s marmeládou a cukrem",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "59",
+     "amount": "2 ks",
+     "name": "Lívance se skořicí a cukrem",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "60",
+     "amount": "2 ks",
+     "name": "Lívance se zmrzlinou",
+     "description": "ovoce a šlehačka",
+     "allergens": [],
+     "price": 86,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "61",
+     "amount": "1 ks",
+     "name": "Kopeček zmrzliny dle výběru",
+     "description": "",
+     "allergens": [],
+     "price": 16,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "62",
+     "amount": "",
+     "name": "Zmrzlinový pohár",
+     "description": "3 kopečky dle nabídky, ovoce, čokoláda, šlehačka",
+     "allergens": [],
+     "price": 78,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "63",
+     "amount": "",
+     "name": "Horké lesní ovoce",
+     "description": "s vanilkovou zmrzlinou a šlehačkou",
+     "allergens": [],
+     "price": 78,
+     "sort": 50,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "food",
+   "name": "Přílohy",
+   "note": "",
+   "sort": 110,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "64",
+     "amount": "200 g",
+     "name": "Hranolky",
+     "description": "",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 45,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "65",
+     "amount": "200 g",
+     "name": "Krokety",
+     "description": "",
+     "allergens": [
+      1,
+      3,
+      7
+     ],
+     "price": 49,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "66",
+     "amount": "200 g",
+     "name": "Opečené brambory",
+     "description": "",
+     "allergens": [],
+     "price": 49,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "67",
+     "amount": "250 g",
+     "name": "Šťouchané brambory s cibulkou",
+     "description": "",
+     "allergens": [],
+     "price": 49,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "68",
+     "amount": "250 g",
+     "name": "Gnocchi",
+     "description": "",
+     "allergens": [],
+     "price": 49,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "69",
+     "amount": "200 g",
+     "name": "Fazolky se slaninou",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "70",
+     "amount": "1 ks",
+     "name": "Volské oko",
+     "description": "",
+     "allergens": [],
+     "price": 20,
+     "sort": 60,
+     "visible": true
+    },
+    {
+     "code": "71",
+     "amount": "5 ks",
+     "name": "Beraní rohy",
+     "description": "",
+     "allergens": [],
+     "price": 25,
+     "sort": 70,
+     "visible": true
+    },
+    {
+     "code": "72",
+     "amount": "1 ks",
+     "name": "Topinka s česnekem",
+     "description": "",
+     "allergens": [],
+     "price": 18,
+     "sort": 80,
+     "visible": true
+    },
+    {
+     "code": "73",
+     "amount": "1 ks",
+     "name": "Chléb",
+     "description": "",
+     "allergens": [],
+     "price": 13,
+     "sort": 90,
+     "visible": true
+    },
+    {
+     "code": "74",
+     "amount": "50 g",
+     "name": "Tatarská omáčka / kečup / hořčice",
+     "description": "",
+     "allergens": [
+      3,
+      7,
+      10
+     ],
+     "price": 15,
+     "sort": 100,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Nealkoholické nápoje",
+   "note": "",
+   "sort": 0,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "0,1 l",
+     "name": "Cola, Fanta, Tonic",
+     "description": "rozlévané",
+     "allergens": [],
+     "price": 10,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,33 l",
+     "name": "Minerální voda jemně perlivá",
+     "description": "",
+     "allergens": [],
+     "price": 30,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,33 l",
+     "name": "Minerální voda neperlivá",
+     "description": "",
+     "allergens": [],
+     "price": 30,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,1 l",
+     "name": "Džus jahoda",
+     "description": "",
+     "allergens": [],
+     "price": 10,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,1 l",
+     "name": "Džus jablko, pomeranč",
+     "description": "",
+     "allergens": [],
+     "price": 10,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,5 l",
+     "name": "Voda s citronem",
+     "description": "",
+     "allergens": [],
+     "price": 25,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,25 l",
+     "name": "Red Bull",
+     "description": "plech",
+     "allergens": [],
+     "price": 55,
+     "sort": 60,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Pivo",
+   "note": "",
+   "sort": 10,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "0,3 l",
+     "name": "Pilsner Urquell",
+     "description": "",
+     "allergens": [],
+     "price": 34,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,5 l",
+     "name": "Pilsner Urquell",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,5 l",
+     "name": "Kozel černé",
+     "description": "sklo",
+     "allergens": [],
+     "price": 43,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,5 l",
+     "name": "Birell nealko",
+     "description": "plech",
+     "allergens": [],
+     "price": 43,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,5 l",
+     "name": "Birell ovocný",
+     "description": "plech",
+     "allergens": [],
+     "price": 43,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,33 l",
+     "name": "Frisco dle nabídky",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 50,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Teplé nápoje",
+   "note": "",
+   "sort": 20,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "",
+     "name": "Turecká káva",
+     "description": "",
+     "allergens": [],
+     "price": 30,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Espresso",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Instantní káva",
+     "description": "",
+     "allergens": [],
+     "price": 30,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Vídeňská káva",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Cappuccino",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Caffè latte",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Horká čokoláda",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 60,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Čaj dle nabídky",
+     "description": "",
+     "allergens": [],
+     "price": 30,
+     "sort": 70,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Horké jablko",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 80,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Horká griotka",
+     "description": "0,04 l griotky",
+     "allergens": [],
+     "price": 50,
+     "sort": 90,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Grog",
+     "description": "0,04 l rumu",
+     "allergens": [],
+     "price": 50,
+     "sort": 100,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Svařené víno",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 110,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Smetana do kávy",
+     "description": "",
+     "allergens": [],
+     "price": 5,
+     "sort": 120,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Med",
+     "description": "",
+     "allergens": [],
+     "price": 5,
+     "sort": 130,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Aperitivy",
+   "note": "0,1 l",
+   "sort": 30,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "",
+     "name": "Cinzano Dry, Bianco",
+     "description": "",
+     "allergens": [],
+     "price": 45,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Campari Bitter",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 10,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Alkoholické nápoje",
+   "note": "0,04 l",
+   "sort": 40,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jack Daniel's",
+     "description": "",
+     "allergens": [],
+     "price": 60,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jack Daniel's Honey",
+     "description": "",
+     "allergens": [],
+     "price": 60,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Tullamore Dew",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jim Beam",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jameson",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Finlandia vodka",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Russian Standard",
+     "description": "",
+     "allergens": [],
+     "price": 60,
+     "sort": 60,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Amundsen",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 70,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Becherovka, Lemond",
+     "description": "",
+     "allergens": [],
+     "price": 45,
+     "sort": 80,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Fernet Stock, Citrus",
+     "description": "",
+     "allergens": [],
+     "price": 45,
+     "sort": 90,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jägermeister",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 100,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Gin Beefeater Dry",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 110,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Rum Bucanero Elixír",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 120,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Rum Diplomático Reserva",
+     "description": "",
+     "allergens": [],
+     "price": 120,
+     "sort": 130,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Rum Legendario",
+     "description": "",
+     "allergens": [],
+     "price": 75,
+     "sort": 140,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Rum Republica Ex.",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 150,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Rum Republica White",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 160,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Rum Republica Espresso",
+     "description": "",
+     "allergens": [],
+     "price": 50,
+     "sort": 170,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Božkov Tuzemák, Kávový, Mandlový",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 180,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Peprmint likér Božkov",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 190,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Griotte Božkov",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 200,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Vaječný likér Božkov",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 210,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Slivovice, Hruškovice",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 220,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jelzin Power Gold",
+     "description": "",
+     "allergens": [],
+     "price": 32,
+     "sort": 230,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Jelzin jablko, višeň",
+     "description": "",
+     "allergens": [],
+     "price": 32,
+     "sort": 240,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Malibu",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 250,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Baileys",
+     "description": "",
+     "allergens": [],
+     "price": 55,
+     "sort": 260,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Víno a sekty",
+   "note": "",
+   "sort": 50,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "0,2 l",
+     "name": "Bílé víno",
+     "description": "rozlévané",
+     "allergens": [],
+     "price": 50,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,2 l",
+     "name": "Červené víno",
+     "description": "rozlévané",
+     "allergens": [],
+     "price": 50,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,75 l",
+     "name": "Bílé víno dle nabídky",
+     "description": "",
+     "allergens": [],
+     "price": 240,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,75 l",
+     "name": "Červené víno dle nabídky",
+     "description": "",
+     "allergens": [],
+     "price": 240,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,75 l",
+     "name": "Bohemia Sekt Brut, Demi Sec",
+     "description": "",
+     "allergens": [],
+     "price": 250,
+     "sort": 40,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,75 l",
+     "name": "Avanti Rosé",
+     "description": "",
+     "allergens": [],
+     "price": 119,
+     "sort": 50,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "0,75 l",
+     "name": "Dětský sekt",
+     "description": "",
+     "allergens": [],
+     "price": 120,
+     "sort": 60,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "section": "drink",
+   "name": "Pochutiny",
+   "note": "",
+   "sort": 60,
+   "visible": true,
+   "menu_items": [
+    {
+     "code": "",
+     "amount": "",
+     "name": "Žvýkačky",
+     "description": "",
+     "allergens": [],
+     "price": 25,
+     "sort": 0,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Horalka",
+     "description": "",
+     "allergens": [],
+     "price": 25,
+     "sort": 10,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Tyčinky",
+     "description": "",
+     "allergens": [],
+     "price": 30,
+     "sort": 20,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Chips",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 30,
+     "visible": true
+    },
+    {
+     "code": "",
+     "amount": "",
+     "name": "Oříšky",
+     "description": "",
+     "allergens": [],
+     "price": 40,
+     "sort": 40,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "hours": [
+  {
+   "day": 1,
+   "label": "Pondělí",
+   "hours": ""
+  },
+  {
+   "day": 2,
+   "label": "Úterý",
+   "hours": ""
+  },
+  {
+   "day": 3,
+   "label": "Středa",
+   "hours": ""
+  },
+  {
+   "day": 4,
+   "label": "Čtvrtek",
+   "hours": ""
+  },
+  {
+   "day": 5,
+   "label": "Pátek",
+   "hours": "17:00 – 22:00"
+  },
+  {
+   "day": 6,
+   "label": "Sobota",
+   "hours": "11:30 – 22:00"
+  },
+  {
+   "day": 7,
+   "label": "Neděle",
+   "hours": "11:30 – 20:00"
+  }
+ ]
+}

@@ -55,6 +55,7 @@ nav a:hover{background:var(--pine)}
     <li><a href="#o-nas">O nás</a></li>
     <li><a href="#ubytovani">Ubytování</a></li>
     <li><a href="#restaurace">Restaurace</a></li>
+    <li><a href="#listek">Jídelní lístek</a></li>
     <li><a href="#akce">Akce a skupiny</a></li>
     <li><a href="#okoli">Okolí</a></li>
     <li><a href="#galerie">Fotogalerie</a></li>
@@ -234,10 +235,62 @@ td b{font-size:20px;font-family:Fraunces,serif}
     <small>Po předchozí domluvě otevřeno kdykoli.</small>
    </div>
    <div class="menus">
-    <a class="btn p" href="https://www.penzionnasrubech.cz/documents/jidelni-listek.pdf">Jídelní lístek (PDF)</a>
-    <a class="btn o" href="https://www.penzionnasrubech.cz/documents/napojovy-listek.pdf">Nápojový lístek</a>
+    <a class="btn p" href="#listek" data-sec="food">Jídelní lístek</a>
+    <a class="btn o" href="#listek" data-sec="drink">Nápojový lístek</a>
    </div>
    <p class="order">Objednávky jídla: <a href="tel:+420773430666">+420 773 430 666</a></p>
+  </div>
+ </div>
+</section>
+
+<style>
+.menu{padding-top:clamp(56px,8vw,96px)}
+.sheet{background:var(--card);border-radius:22px;box-shadow:0 20px 60px -30px rgba(60,40,15,.45);padding:clamp(20px,4vw,48px)}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:24px}
+.mhead h2{margin:0}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--pine);gap:4px}
+.seg button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:none;color:var(--ink);font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--forest);color:#fff}
+.chips{position:sticky;top:68px;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:0 0 8px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.chips button:hover{border-color:var(--honey)}
+.mcols{columns:2 420px;column-gap:clamp(32px,5vw,72px)}
+.mcat{break-inside:avoid;padding-top:28px;scroll-margin-top:140px}
+.mcat h3{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font-size:26px}
+.mcat h3 small{font:600 15px "Nunito Sans",sans-serif;color:var(--soft)}
+.mi{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.mi:last-child{border:0}
+.mi .no{color:var(--soft);font-weight:600;font-size:15px;padding-top:1px}
+.mi .nm{font-weight:700;line-height:1.35}
+.mi .amt{font-weight:600;color:var(--soft);font-size:14px;margin-right:6px;white-space:nowrap}
+.mi .ds{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:2px}
+.mi .pr{font:650 19px/1.2 Fraunces,serif;white-space:nowrap;text-align:right}
+.mi .al{display:inline-flex;gap:3px;margin-left:6px;vertical-align:2px}
+.mi .al span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--pine);font-size:12px;font-weight:700;cursor:help}
+.nocode .mi{grid-template-columns:minmax(0,1fr) auto}.nocode .mi .no{display:none}
+.alg{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.alg summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.alg ol{columns:3 200px;margin:8px 0 0;padding-left:1.6em;color:var(--soft);font-size:15px}
+.mnote{color:var(--soft);font-size:15px;margin:16px 0 0}
+.mload{padding:40px 0;color:var(--soft)}
+</style>
+<section class="menu wood" id="listek">
+ <div class="wrap">
+  <div class="sheet">
+   <div class="mhead">
+    <div><h2>Jídelní a nápojový lístek</h2><p class="lead" style="margin:0">Pizza 32 cm, domácí kuchyně, točený Pilsner Urquell.</p></div>
+    <div class="seg" role="tablist" aria-label="Lístek">
+     <button role="tab" id="tab-food" aria-selected="true" data-sec="food">Jídlo</button>
+     <button role="tab" id="tab-drink" aria-selected="false" data-sec="drink">Nápoje</button>
+    </div>
+   </div>
+   <nav class="chips" id="chips" aria-label="Kategorie lístku"></nav>
+   <div id="mbody"><p class="mload">Načítám lístek…</p></div>
+   <details class="alg">
+    <summary>Seznam alergenů</summary>
+    <ol id="alglist"></ol>
+   </details>
+   <p class="mnote">Čísla u jídel označují alergeny. Na dotaz rádi upřesníme složení. Objednávky jídla s sebou: <a href="tel:+420773430666">+420 773 430 666</a></p>
   </div>
  </div>
 </section>
@@ -390,15 +443,53 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}footer nav a{text-decoration
 <footer class="wood">
  <div class="wrap">
   <img src="img/logo.svg" alt="Penzion Na Srubech" width="108" height="36">
-  <nav aria-label="Patička"><a href="#ubytovani">Ceník</a><a href="#restaurace">Restaurace</a><a href="#galerie">Fotogalerie</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Patička"><a href="#ubytovani">Ceník</a><a href="#restaurace">Restaurace</a><a href="#galerie">Fotogalerie</a><a href="#kontakt">Kontakt</a><a href="admin/index.html" rel="nofollow">Správa lístku</a></nav>
   <span>© <span id="yr">2026</span> Penzion Na Srubech s.r.o.</span>
  </div>
 </footer>
 
+<script src="config.js"></script>
 <script>
 {
-const hours=[["Pondělí",""],["Úterý",""],["Středa",""],["Čtvrtek",""],["Pátek","17:00 – 22:00"],["Sobota","11:30 – 22:00"],["Neděle","11:30 – 20:00"]];
-document.getElementById('hours').innerHTML=hours.map(([d,h])=>`<li class="${h?'':'off'}"><span>${d}</span><span>${h||'zavřeno'}</span></li>`).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALG=["Obiloviny obsahující lepek","Korýši","Vejce","Ryby","Arašídy","Sója","Mléko","Skořápkové plody","Celer","Hořčice","Sezam","Oxid siřičitý a siřičitany","Vlčí bob (lupina)","Měkkýši"];
+document.getElementById('alglist').innerHTML=ALG.map(a=>`<li>${a}</li>`).join('');
+
+const renderHours=h=>{document.getElementById('hours').innerHTML=h.map(r=>`<li class="${r.hours?'':'off'}"><span>${esc(r.label)}</span><span>${esc(r.hours||'zavřeno')}</span></li>`).join('')};
+renderHours([{label:"Pondělí"},{label:"Úterý"},{label:"Středa"},{label:"Čtvrtek"},{label:"Pátek",hours:"17:00 – 22:00"},{label:"Sobota",hours:"11:30 – 22:00"},{label:"Neděle",hours:"11:30 – 20:00"}]);
+
+const cfg=window.PNS_CONFIG||{};
+async function loadData(){
+ if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+  try{
+   const h={apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey};
+   const u=cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/';
+   const [c,o]=await Promise.all([
+    fetch(u+'menu_categories?select=*,menu_items(*)&order=sort.asc&menu_items.order=sort.asc',{headers:h}).then(r=>{if(!r.ok)throw r.status;return r.json()}),
+    fetch(u+'opening_hours?select=*&order=day.asc',{headers:h}).then(r=>r.ok?r.json():null)
+   ]);
+   return {categories:c,hours:o};
+  }catch(e){console.warn('Lístek ze Supabase se nenačetl, beru data/menu.json',e)}
+ }
+ return fetch('data/menu.json').then(r=>r.json());
+}
+
+let menu=[],sec='food';
+const mbody=document.getElementById('mbody'),chips=document.getElementById('chips');
+function renderMenu(){
+ const cats=menu.filter(c=>c.section===sec&&c.visible!==false).map(c=>({...c,items:(c.menu_items||[]).filter(i=>i.visible!==false)})).filter(c=>c.items.length);
+ chips.innerHTML=cats.map((c,i)=>`<button type="button" data-go="mc-${i}">${esc(c.name)}</button>`).join('');
+ mbody.className='mcols'+(cats.some(c=>c.items.some(i=>i.code))?'':' nocode');
+ mbody.innerHTML=cats.map((c,i)=>`<div class="mcat" id="mc-${i}"><h3>${esc(c.name)}${c.note?` <small>${esc(c.note)}</small>`:''}</h3>${c.items.map(it=>{
+  const al=(it.allergens||[]).filter(n=>n>=1&&n<=14);
+  return `<div class="mi"><span class="no">${it.code?esc(it.code)+'.':''}</span><div><span class="nm">${it.amount?`<span class="amt">${esc(it.amount)}</span>`:''}${esc(it.name)}</span>${al.length?`<span class="al" aria-label="Alergeny: ${al.map(n=>ALG[n-1]).join(', ')}">${al.map(n=>`<span title="${ALG[n-1]}">${n}</span>`).join('')}</span>`:''}${it.description?`<span class="ds">${esc(it.description)}</span>`:''}</div><span class="pr">${Number(it.price).toLocaleString('cs-CZ')} Kč</span></div>`}).join('')}</div>`).join('')||'<p class="mload">Lístek se právě připravuje.</p>';
+}
+function setSec(s){sec=s;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===s));renderMenu()}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSec(b.dataset.sec)});
+document.querySelector('.seg').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=sec==='food'?'drink':'food';setSec(n);document.getElementById('tab-'+n).focus()}});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('a[data-sec]').forEach(a=>a.addEventListener('click',()=>setSec(a.dataset.sec)));
+loadData().then(d=>{menu=d.categories||[];renderMenu();if(d.hours&&d.hours.length)renderHours(d.hours)}).catch(()=>{mbody.innerHTML='<p class="mload">Lístek se nepodařilo načíst. Zavolejte nám prosím na +420 773 430 666.</p>'});
 
 const pics=[["hero","Sruby penzionu s terasou"],["rest1","Restaurace pod dřevěnými trámy"],["pokoj2","Dvoulůžkový pokoj"],["rest3","Prostřený stůl v restauraci"],["pokoj3","Pokoj pro tři"],["vstup","Vchod do penzionu"],["koupelna","Koupelna u pokoje"],["rest5","Sál restaurace"],["tur2","Pokoj turistické třídy"],["hriste","Hřiště v lese"],["stul","Posezení u okna"],["areal","Areál penzionu"],["tur3","Pokoj turistické třídy"],["zima1","Penzion v zimě"],["zima2","Zasněžená cesta k srubům"],["domek","Domeček na hřišti"]];
 const track=document.getElementById('track');
